@@ -15,7 +15,7 @@
         // apply saved / system theme before first paint (no flash)
         (function () {
             var t = null;
-            try { t = localStorage.getItem('theme'); } catch (e) {}
+            try { t = localStorage.getItem('theme'); } catch (e) { }
             if (t !== 'dark' && t !== 'light') {
                 t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
@@ -29,6 +29,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&text=Haris&display=swap">
+    <!-- fonts for the portfolio cards -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Questrial&family=Comfortaa:wght@400;700&display=swap">
     <link rel="stylesheet" href="css/vendor.css">
     <link rel="stylesheet" href="css/styles.css">
 
@@ -84,8 +87,14 @@
                 </nav> <!-- end s-header__nav -->
 
                 <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
-                    <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.4M12 19.8v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg>
-                    <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+                    <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.5" />
+                        <path
+                            d="M12 1.8v2.4M12 19.8v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7" />
+                    </svg>
+                    <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
+                    </svg>
                 </button>
 
             </div> <!-- end s-header__inner -->
@@ -108,7 +117,7 @@
                             a <span class="js-rotating-role">Fullstack Developer</span> <br>
                             based in DKI Jakarta.
                         </h5>
-                       
+
 
 
                         <div class="s-intro__content-btns">
@@ -176,7 +185,8 @@
 
             <div class="s-intro__btn-download">
                 <a class="btn btn--stroke"
-                    href="https://drive.google.com/file/d/1Y-AllNaQaUoWY9KByQZIHOO5mDIF-PHM/view?usp=sharing" target="_blank">Get My
+                    href="https://drive.google.com/file/d/1Y-AllNaQaUoWY9KByQZIHOO5mDIF-PHM/view?usp=sharing"
+                    target="_blank">Get My
                     CV</a>
             </div> <!-- end s-intro__btn-download -->
 
@@ -209,9 +219,12 @@
                     </div> <!-- end section-header -->
 
                     <p class="attention-getter">
-                        Fullstack Developer with 2+ years of experience building mobile apps and backend systems with Flutter, Laravel, .NET, and Python.
-                        Delivered a property CRM &amp; sales platform, a POS app, face detection &amp; GPS attendance systems, and CCTV monitoring integrations (Avigilon, Hikvision).
-                        Skilled in REST APIs, third-party integrations (HubSpot, WhatsApp, Firebase, Google APIs, OCR), payment and approval workflows, and role-based access.
+                        Fullstack Developer with 2+ years of experience building mobile apps and backend systems with
+                        Flutter, Laravel, .NET, and Python.
+                        Delivered a property CRM &amp; sales platform, a POS app, face detection &amp; GPS attendance
+                        systems, and CCTV monitoring integrations (Avigilon, Hikvision).
+                        Skilled in REST APIs, third-party integrations (HubSpot, WhatsApp, Firebase, Google APIs, OCR),
+                        payment and approval workflows, and role-based access.
                     </p>
                     <div class="grid-list-items s-about__blocks">
 
@@ -222,12 +235,26 @@
                                     PT. Subur Progress
                                     <span>Fullstack Developer Mar 2026 - Present</span>
                                     <ul>
-                                        <li>Developed Paradise Connect, a property CRM &amp; sales platform (Laravel web dashboard + REST API, Flutter mobile app) used by the sales team to manage leads, contacts, appointments, visits, and deals from prospect to closing.</li>
-                                        <li>Built the Flutter mobile app for Sales Executives with contact &amp; deal management, digital saleskit, site plans, unit availability, push notifications (FCM), and GPS-based attendance.</li>
-                                        <li>Built an end-to-end online unit reservation (Reserve Order) flow with Virtual Account payments, cashier approval, and Sales Admin verification, including milestone tracking and real-time notifications.</li>
-                                        <li>Integrated the platform with HubSpot (contact &amp; deal sync), WhatsApp inbox and reporting, Google Sheets/Drive, MinIO object storage, existing company systems, and KTP OCR for faster customer data entry.</li>
-                                        <li>Implemented a sales hierarchy (General Manager &rarr; Manager &rarr; Supervisor &rarr; Sales Executive) with role-based access, automated round-robin lead distribution, and sales monitoring &amp; reporting dashboards.</li>
-                                        <li>Developed a Marketing Feed module for scheduled content publishing to the mobile app, and handled background jobs, scheduled notifications, troubleshooting, and translating business requirements into features.</li>
+                                        <li>Developed Paradise Connect, a property CRM &amp; sales platform (Laravel web
+                                            dashboard + REST API, Flutter mobile app) used by the sales team to manage
+                                            leads, contacts, appointments, visits, and deals from prospect to closing.
+                                        </li>
+                                        <li>Built the Flutter mobile app for Sales Executives with contact &amp; deal
+                                            management, digital saleskit, site plans, unit availability, push
+                                            notifications (FCM), and GPS-based attendance.</li>
+                                        <li>Built an end-to-end online unit reservation (Reserve Order) flow with
+                                            Virtual Account payments, cashier approval, and Sales Admin verification,
+                                            including milestone tracking and real-time notifications.</li>
+                                        <li>Integrated the platform with HubSpot (contact &amp; deal sync), WhatsApp
+                                            inbox and reporting, Google Sheets/Drive, MinIO object storage, existing
+                                            company systems, and KTP OCR for faster customer data entry.</li>
+                                        <li>Implemented a sales hierarchy (General Manager &rarr; Manager &rarr;
+                                            Supervisor &rarr; Sales Executive) with role-based access, automated
+                                            round-robin lead distribution, and sales monitoring &amp; reporting
+                                            dashboards.</li>
+                                        <li>Developed a Marketing Feed module for scheduled content publishing to the
+                                            mobile app, and handled background jobs, scheduled notifications,
+                                            troubleshooting, and translating business requirements into features.</li>
                                     </ul>
                                 </li>
 
@@ -235,20 +262,32 @@
                                     PT. Starlink Teknologi Integrasi
                                     <span>Mobile Developer Jun 2024 - Mar 2026</span>
                                     <ul>
-                                        <li>Implemented new features based on user feedback and evolving business requirements.</li>
-                                        <li>Developed a responsive Point of Sale (POS) application optimized for mobile and tablet devices.</li>
-                                        <li>Integrated Epson receipt printers with real-time backend data synchronization.</li>
+                                        <li>Implemented new features based on user feedback and evolving business
+                                            requirements.</li>
+                                        <li>Developed a responsive Point of Sale (POS) application optimized for mobile
+                                            and tablet devices.</li>
+                                        <li>Integrated Epson receipt printers with real-time backend data
+                                            synchronization.</li>
                                         <li>Integrated RESTful APIs and efficiently managed backend services.</li>
-                                        <li>Designed responsive and adaptive UI layouts to ensure multi-device compatibility.</li>
+                                        <li>Designed responsive and adaptive UI layouts to ensure multi-device
+                                            compatibility.</li>
                                         <li>Implemented efficient state management using Flutter and Provider.</li>
-                                        <li>Developed an online attendance system with automatic face detection for attendance validation.</li>
-                                        <li>Implemented live location tracking to verify and validate attendance data.</li>
-                                        <li>Connected mobile applications with backend APIs for real-time data exchange.</li>
-                                        <li>Resolved counting and data synchronization issues in the CCTV monitoring system.</li>
-                                        <li>Integrated Avigilon and Hikvision CCTV systems using .NET-based services.</li>
-                                        <li>Converted and delivered CCTV video streaming to iOS platforms using Python Flask.</li>
-                                        <li>Implemented authentication, error handling, and API performance optimization.</li>
-                                        <li>Collaborated with cross-functional teams to ensure alignment between frontend, backend, and business requirements.</li>
+                                        <li>Developed an online attendance system with automatic face detection for
+                                            attendance validation.</li>
+                                        <li>Implemented live location tracking to verify and validate attendance data.
+                                        </li>
+                                        <li>Connected mobile applications with backend APIs for real-time data exchange.
+                                        </li>
+                                        <li>Resolved counting and data synchronization issues in the CCTV monitoring
+                                            system.</li>
+                                        <li>Integrated Avigilon and Hikvision CCTV systems using .NET-based services.
+                                        </li>
+                                        <li>Converted and delivered CCTV video streaming to iOS platforms using Python
+                                            Flask.</li>
+                                        <li>Implemented authentication, error handling, and API performance
+                                            optimization.</li>
+                                        <li>Collaborated with cross-functional teams to ensure alignment between
+                                            frontend, backend, and business requirements.</li>
                                     </ul>
                                 </li>
                             </ul>
@@ -313,156 +352,377 @@
         <!-- # works
         ================================================== -->
         <section id="works" class="s-works target-section">
-        <div class="row">
-            <div class="column xl-14">
-                <p></p>
-                <h1> </h1>
-                
-                <div class="section-header" data-num="02">
-                    <h2 class="text-display-title">Select Portfolio.</h2>
+            <div class="row">
+                <div class="column xl-14">
+                    <p></p>
+                    <h1> </h1>
+
+                    <div class="section-header" data-num="02">
+                        <h2 class="text-display-title">Select Portfolio.</h2>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="tabs">
-            <button class="tab-btn active" data-filter="all">All</button>
-            <button class="tab-btn" data-filter="mobile">Mobile Development</button>
-            <button class="tab-btn" data-filter="backend">Backend Development</button>
-            <button class="tab-btn" data-filter="web">Web Development</button>
-        </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-filter="all">All</button>
+                <button class="tab-btn" data-filter="mobile">Mobile Development</button>
+                <button class="tab-btn" data-filter="backend">Backend Development</button>
+                <button class="tab-btn" data-filter="web">Web Development</button>
+            </div>
 
-        <div class="folio-container">
-        <div class="folio-entry"
-            data-title="Paradise Connect – Property Sales CRM"
-            data-desc="A property sales CRM with a Flutter app for mobile and tablet, a Laravel REST API, and a web admin dashboard. Sales teams track leads from first contact through appointment, visit, reservation, SP, and akad on a per-unit timeline, manage contacts with KTP OCR and attachments, browse the digital saleskit, site plans, and unit availability, and reach prospects via call or WhatsApp. Customers can reserve units online and pay via Virtual Account, with cashier approval and Sales Admin verification. Includes GPS-based attendance, push notifications, a scheduled marketing feed, round-robin lead distribution, HubSpot sync, and hierarchical reports from General Manager to Sales Executive."
-            data-tech="Flutter · Laravel · MySQL · REST API · Firebase (FCM) · HubSpot · WhatsApp · Virtual Account · OCR · MinIO · Google Sheets/Drive"
-            data-category="mobile backend web"
-            data-playstore="https://play.google.com/store/apps/details?id=id.co.progressgroup.connect"
-            data-store-note="Closed Testing"
-            data-img="images/folio/ParadiseConnect.png">
-            <div class="entry-thumb">
-                <img src="images/folio/ParadiseConnect.png" alt="Paradise Connect App" />
+            <div class="folio-container">
+                <div class="folio-entry" data-title="Paradise Connect – Property Sales CRM"
+                    data-desc="A property sales CRM with a Flutter app for mobile and tablet, a Laravel REST API, and a web admin dashboard. Sales teams track leads from first contact through appointment, visit, reservation, SP, and akad on a per-unit timeline, manage contacts with KTP OCR and attachments, browse the digital saleskit, site plans, and unit availability, and reach prospects via call or WhatsApp. Customers can reserve units online and pay via Virtual Account, with cashier approval and Sales Admin verification. Includes GPS-based attendance, push notifications, a scheduled marketing feed, round-robin lead distribution, HubSpot sync, and hierarchical reports from General Manager to Sales Executive."
+                    data-tech="Flutter · Laravel · MySQL · REST API · Firebase (FCM) · HubSpot · WhatsApp · Virtual Account · OCR · MinIO · Google Sheets/Drive"
+                    data-category="mobile backend web"
+                    data-playstore="https://play.google.com/store/apps/details?id=id.co.progressgroup.connect"
+                    data-store-note="Closed Testing" data-img="images/folio/ParadiseConnect.png">
+                    <div class="entry-thumb fc" style="--fc-hl:#1E88E5;--fc-accent:#1E88E5">
+                        <div class="fc-stage">
+                            <svg class="fc-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="1098" y1="0" x2="926" y2="518" />
+                                <line class="fc-l2" x1="1920" y1="668" x2="1784" y2="1080" />
+                            </svg>
+                            <div class="fc-brand" style="--x:52;--y:44;--w:140"><img
+                                    src="images/folio/logo/paradise.png" alt="Paradise Connect logo"><span
+                                    class="fc-brand-label">Paradise Connect</span></div>
+                            <div class="fc-tools"><img class="fc-tool fc-tool--laravel"
+                                    src="images/icons/tech/laravel.svg" alt="Laravel" title="Laravel"><img
+                                    class="fc-tool fc-tool--flutter" src="images/icons/tech/flutter.svg" alt="Flutter"
+                                    title="Flutter"></div>
+                            <div class="fc-head">
+                                <h3 class="fc-title">Paradise<br><span>Connect</span><br>Sales CRM</h3>
+                                <div class="fc-rule"></div>
+                            </div>
+                            <div class="fc-banner">
+                                <p>A property sales CRM with mobile, tablet &amp; web admin to manage leads and the
+                                    sales pipeline</p>
+                            </div>
+                            <img class="fc-mock" src="images/folio/mock/paradise.png" alt="Paradise Connect app mockup"
+                                loading="lazy" style="--x:1147.5;--y:208;--w:728.5">
+                        </div>
+                    </div>
+                </div>
+                <div class="folio-entry" data-title="MasukAja – Online Attendance Application"
+                    data-desc="A mobile-based attendance application integrated with a backend system for attendance management. Utilizes face detection via the device camera for attendance validation, while the backend manages REST APIs, real-time data synchronization, user authentication, and attendance reporting. The same app also serves schools (MasukAja School / App-TERA), where students and teachers check in with face detection and the backend handles user management, attendance data storage, and real-time attendance monitoring and reporting."
+                    data-tech="Flutter · Express.js · PostgreSQL · Firebase · Face Detection · REST API · Backend Integration · Realtime Sync"
+                    data-category="mobile"
+                    data-playstore="https://play.google.com/store/apps/details?id=masukajaid.mobile&pcampaignid=web_share"
+                    data-appstore="https://apps.apple.com/gb/app/masukaja-id/id6476199206"
+                    data-img="images/folio/MasukAja.ID.png">
+                    <div class="entry-thumb fc" style="--fc-hl:#E87543;--fc-accent:#F56043">
+                        <div class="fc-stage">
+                            <svg class="fc-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="1098" y1="0" x2="926" y2="518" />
+                                <line class="fc-l2" x1="1920" y1="668" x2="1784" y2="1080" />
+                            </svg>
+                            <div class="fc-brand" style="--x:30;--y:26;--w:163"><img
+                                    src="images/folio/logo/masukaja.png" alt="MasukAja logo"></div>
+                            <div class="fc-tools"><img class="fc-tool fc-tool--express"
+                                    src="images/icons/tech/express.svg" alt="Express.js" title="Express.js"><img
+                                    class="fc-tool fc-tool--flutter" src="images/icons/tech/flutter.svg" alt="Flutter"
+                                    title="Flutter"></div>
+                            <div class="fc-head">
+                                <h3 class="fc-title">Online<br><span>Attendance</span><br>Application</h3>
+                                <div class="fc-rule"></div>
+                            </div>
+                            <div class="fc-banner">
+                                <p>This application is used to monitor attendance in real time, with biometrics/GPS
+                                    features, payroll integration, as well as permits, leave, and overtime.</p>
+                            </div>
+                            <img class="fc-mock" src="images/folio/mock/masukaja.png" alt="MasukAja app mockup"
+                                loading="lazy" style="--x:1108;--y:182;--w:792">
+                        </div>
+                    </div>
+                </div>
+                <div class="folio-entry" data-title="iSee – Smart CCTV Monitoring System"
+                    data-desc="A backend system for centralized monitoring and data processing. Built with RESTful APIs, supporting authentication, centralized data management, and integration with Avigilon CCTV systems as well as frontend and mobile applications."
+                    data-tech=".NET Core · Python · REST API · Webhooks · PostgreSQL · Avigilon ACC · Hikvision"
+                    data-category="backend" data-img="images/folio/isee.png">
+                    <div class="entry-thumb fc" style="--fc-hl:#E31E2D;--fc-accent:#0359A6">
+                        <div class="fc-stage">
+                            <svg class="fc-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="1098" y1="0" x2="926" y2="518" />
+                                <line class="fc-l2" x1="1920" y1="668" x2="1784" y2="1080" />
+                            </svg>
+                            <div class="fc-brand" style="--x:18;--y:22;--w:260"><img src="images/folio/logo/isee.png"
+                                    alt="iSee logo"></div>
+                            <div class="fc-tools"><img class="fc-tool fc-tool--dotnet"
+                                    src="images/icons/tech/dotnet.svg" alt=".NET" title=".NET"><img
+                                    class="fc-tool fc-tool--python" src="images/icons/tech/python.svg" alt="Python"
+                                    title="Python"></div>
+                            <div class="fc-head">
+                                <h3 class="fc-title">Monitoring<br><span>CCTV</span></h3>
+                                <div class="fc-rule"></div>
+                            </div>
+                            <div class="fc-banner">
+                                <p>an application used to monitor surveillance cameras (CCTV) in real-time</p>
+                            </div>
+                            <img class="fc-mock" src="images/folio/mock/isee.png" alt="iSee app mockup" loading="lazy"
+                                style="--x:1118;--y:168;--w:785">
+                        </div>
+                    </div>
+                </div>
+                <div class="folio-entry" data-title="WorkCheck – Field Staff Attendance &amp; Store Visit"
+                    data-desc="A mobile application for field staff to clock in and out, submit sick and leave requests, and record store visits. Staff can view store details, search products, and check product availability with barcode support, while attendance history is tracked per user."
+                    data-tech="Flutter · TypeScript · PostgreSQL · REST API · Backend Integration"
+                    data-category="mobile backend" data-img="images/folio/workcheck.png">
+                    <div class="entry-thumb fc" style="--fc-hl:#2FA3C0;--fc-accent:#12184A">
+                        <div class="fc-stage">
+                            <svg class="fc-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="1098" y1="0" x2="926" y2="518" />
+                                <line class="fc-l2" x1="1920" y1="668" x2="1784" y2="1080" />
+                            </svg>
+                            <div class="fc-brand" style="--x:62;--y:70"><span
+                                    class="fc-wordmark">Work<b>Check</b></span></div>
+                            <div class="fc-tools"><img class="fc-tool fc-tool--typescript"
+                                    src="images/icons/tech/typescript.svg" alt="TypeScript" title="TypeScript"><img
+                                    class="fc-tool fc-tool--flutter" src="images/icons/tech/flutter.svg" alt="Flutter"
+                                    title="Flutter"></div>
+                            <div class="fc-head">
+                                <h3 class="fc-title">Field Staff<br><span>Attendance</span><br>&amp; Store Visit</h3>
+                                <div class="fc-rule"></div>
+                            </div>
+                            <div class="fc-banner">
+                                <p>An app for field staff to clock in/out, submit sick &amp; leave requests, and check
+                                    store products</p>
+                            </div>
+                            <img class="fc-mock" src="images/folio/mock/workcheck.png" alt="WorkCheck app mockup"
+                                loading="lazy" style="--x:1125.5;--y:188;--w:749">
+                        </div>
+                    </div>
+                </div>
+                <div class="folio-entry" data-title="NAGOPOS – Point of Sale & Inventory Service"
+                    data-desc="A mobile-based point of sale (POS) application for small and medium enterprises (SMEs). Supports transaction recording, product management, daily sales reports, and online data synchronization through backend services."
+                    data-tech="Flutter · Express.js · REST API · PostgreSQL · Backend Integration"
+                    data-category="mobile" data-img="images/folio/NAGOPOS.png">
+                    <div class="entry-thumb fc" style="--fc-hl:#F56043;--fc-accent:#045585">
+                        <div class="fc-stage">
+                            <svg class="fc-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="1098" y1="0" x2="926" y2="518" />
+                                <line class="fc-l2" x1="1920" y1="668" x2="1784" y2="1080" />
+                            </svg>
+                            <div class="fc-brand" style="--x:36.5;--y:37;--w:285"><img
+                                    src="images/folio/logo/nagopos.png" alt="NAGOPOS logo"></div>
+                            <div class="fc-tools"><img class="fc-tool fc-tool--express"
+                                    src="images/icons/tech/express.svg" alt="Express.js" title="Express.js"><img
+                                    class="fc-tool fc-tool--flutter" src="images/icons/tech/flutter.svg" alt="Flutter"
+                                    title="Flutter"></div>
+                            <div class="fc-head">
+                                <h3 class="fc-title">Point of Sale &amp;<br><span>Stock
+                                        Inventory</span><br><span>Service</span></h3>
+                                <div class="fc-rule"></div>
+                            </div>
+                            <div class="fc-banner">
+                                <p>This app is used to process sales and manage stock automatically and in real time.
+                                </p>
+                            </div>
+                            <img class="fc-mock" src="images/folio/mock/nagopos.png" alt="NAGOPOS app mockup"
+                                loading="lazy" style="--x:1166;--y:205.5;--w:692">
+                        </div>
+                    </div>
+                </div>
+                <div class="folio-entry" data-title="Hotel Booking Application"
+                    data-desc="A mobile application for booking accommodation. Users can browse hotels, homestays and apartments near their current location, view room details, facilities, ratings and photo previews, find properties on an interactive map, and book a stay directly from the app."
+                    data-tech="Flutter · .NET · REST API" data-category="mobile backend"
+                    data-img="images/folio/booking.png">
+                    <div class="entry-thumb fc" style="--fc-hl:#522504;--fc-accent:#522504">
+                        <div class="fc-stage">
+                            <svg class="fc-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="1098" y1="0" x2="926" y2="518" />
+                                <line class="fc-l2" x1="1920" y1="668" x2="1784" y2="1080" />
+                            </svg>
+                            <div class="fc-brand" style="--x:62;--y:52;--w:120"><span class="fc-appicon"><svg
+                                        viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 20V6.5" />
+                                        <path d="M3 15h18v5" />
+                                        <path d="M21 15v-2.5a3 3 0 0 0-3-3h-7v5.5" />
+                                        <circle cx="7" cy="11.5" r="2" />
+                                    </svg></span><span class="fc-brand-label">Booking</span></div>
+                            <div class="fc-tools"><img class="fc-tool fc-tool--dotnet"
+                                    src="images/icons/tech/dotnet.svg" alt=".NET" title=".NET"><img
+                                    class="fc-tool fc-tool--flutter" src="images/icons/tech/flutter.svg" alt="Flutter"
+                                    title="Flutter"></div>
+                            <div class="fc-head">
+                                <h3 class="fc-title">Hotel<br><span>Booking</span><br>Application</h3>
+                                <div class="fc-rule"></div>
+                            </div>
+                            <div class="fc-banner">
+                                <p>An app to find hotels, homestays &amp; apartments nearby, view details on a map and
+                                    book a stay</p>
+                            </div>
+                            <img class="fc-mock" src="images/folio/mock/booking.png" alt="Hotel Booking app mockup"
+                                loading="lazy" style="--x:1126;--y:188;--w:748">
+                        </div>
+                    </div>
+                </div>
+                <div class="folio-entry" data-title="Lima Rempah – Online Cathering"
+                    data-desc="A mobile application for ordering food and beverages. Key features include menu catalog browsing, shopping cart, real-time order processing, order status notifications, user account management, and REST API integration for real-time data handling."
+                    data-tech="Flutter · Express.js · REST API · PostgreSQL · Backend Integration"
+                    data-category="mobile" data-img="images/folio/LimaRempah.png">
+                    <div class="entry-thumb fc" style="--fc-hl:#5E2E0C;--fc-accent:#138A80">
+                        <div class="fc-stage">
+                            <svg class="fc-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="1098" y1="0" x2="926" y2="518" />
+                                <line class="fc-l2" x1="1920" y1="668" x2="1784" y2="1080" />
+                            </svg>
+                            <div class="fc-brand" style="--x:58.6;--y:31.9;--w:147.8"><img
+                                    src="images/folio/logo/limarempah.png" alt="Lima Rempah logo"></div>
+                            <div class="fc-tools"><img class="fc-tool fc-tool--express"
+                                    src="images/icons/tech/express.svg" alt="Express.js" title="Express.js"><img
+                                    class="fc-tool fc-tool--flutter" src="images/icons/tech/flutter.svg" alt="Flutter"
+                                    title="Flutter"></div>
+                            <div class="fc-head">
+                                <h3 class="fc-title">Online<br><span>Catering</span></h3>
+                                <div class="fc-rule"></div>
+                            </div>
+                            <div class="fc-banner">
+                                <p>a food ordering application that makes it easy for users to select menus, schedule
+                                    deliveries, and make payments online</p>
+                            </div>
+                            <img class="fc-mock" src="images/folio/mock/limarempah.png" alt="Lima Rempah app mockup"
+                                loading="lazy" style="--x:1125;--y:188;--w:750">
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="folio-entry" data-title="On-Demand Laundry Application"
+                    data-desc="A mobile application for finding nearby laundries and ordering services such as wash, dry clean, iron, and shoe cleaning. Users can browse popular laundries, add items to a bucket with per-item pricing, schedule a pickup, and view their order history."
+                    data-tech="Flutter · Express.js · PostgreSQL · REST API · Backend Integration"
+                    data-category="mobile" data-img="images/folio/laundry.png">
+                    <div class="entry-thumb fc" style="--fc-hl:#2F7A68;--fc-accent:#2F7A68">
+                        <div class="fc-stage">
+                            <svg class="fc-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="1098" y1="0" x2="926" y2="518" />
+                                <line class="fc-l2" x1="1920" y1="668" x2="1784" y2="1080" />
+                            </svg>
+                            <div class="fc-brand" style="--x:62;--y:52;--w:120"><span class="fc-appicon"><svg
+                                        viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="4" y="2.5" width="16" height="19" rx="2.5" />
+                                        <path d="M4 7h16" />
+                                        <path d="M7 4.8h.01M9.5 4.8h.01" />
+                                        <circle cx="12" cy="14" r="4.6" />
+                                        <path d="M8.6 14.6c1.1-.9 2.3-.9 3.4 0s2.3.9 3.4 0" />
+                                    </svg></span><span class="fc-brand-label">Laundry</span></div>
+                            <div class="fc-tools"><img class="fc-tool fc-tool--express"
+                                    src="images/icons/tech/express.svg" alt="Express.js" title="Express.js"><img
+                                    class="fc-tool fc-tool--flutter" src="images/icons/tech/flutter.svg" alt="Flutter"
+                                    title="Flutter"></div>
+                            <div class="fc-head">
+                                <h3 class="fc-title">On-Demand<br><span>Laundry</span><br>Application</h3>
+                                <div class="fc-rule"></div>
+                            </div>
+                            <div class="fc-banner">
+                                <p>An app to find nearby laundries, choose wash, dry clean, iron or shoe services, and
+                                    schedule a pickup</p>
+                            </div>
+                            <img class="fc-mock" src="images/folio/mock/laundry.png" alt="Laundry app mockup"
+                                loading="lazy" style="--x:1126;--y:188;--w:748">
+                        </div>
+                    </div>
+                </div>
+                <div class="folio-entry" data-title="Online Bouquet Shop Application"
+                    data-desc="A mobile application for ordering flower bouquets online. Users can browse bouquets by category such as graduation, wedding, and decoration, view product details, choose size and type, manage their cart, and check out with delivery and discount vouchers."
+                    data-tech="Flutter · .NET · REST API" data-category="mobile backend"
+                    data-img="images/folio/bouqet.png">
+                    <div class="entry-thumb fc" style="--fc-hl:#6533BE;--fc-accent:#6533BE">
+                        <div class="fc-stage">
+                            <svg class="fc-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="1098" y1="0" x2="926" y2="518" />
+                                <line class="fc-l2" x1="1920" y1="668" x2="1784" y2="1080" />
+                            </svg>
+                            <div class="fc-brand" style="--x:62;--y:52;--w:120"><span class="fc-appicon"><svg
+                                        viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="7" r="2" />
+                                        <path
+                                            d="M12 5a2.5 2.5 0 1 1 2 -3.2M12 5a2.5 2.5 0 1 0 -2 -3.2M14 7.5a2.5 2.5 0 1 1 -1 3.4M10 7.5a2.5 2.5 0 1 0 1 3.4" />
+                                        <path d="M12 9v5" />
+                                        <path d="M7 13h10l-3.5 8.5h-3z" />
+                                    </svg></span><span class="fc-brand-label">Bouquet</span></div>
+                            <div class="fc-tools"><img class="fc-tool fc-tool--dotnet"
+                                    src="images/icons/tech/dotnet.svg" alt=".NET" title=".NET"><img
+                                    class="fc-tool fc-tool--flutter" src="images/icons/tech/flutter.svg" alt="Flutter"
+                                    title="Flutter"></div>
+                            <div class="fc-head">
+                                <h3 class="fc-title">Online<br><span>Bouquet</span><br>Shop App</h3>
+                                <div class="fc-rule"></div>
+                            </div>
+                            <div class="fc-banner">
+                                <p>An app to browse bouquets by category, choose size and type, and check out with
+                                    delivery</p>
+                            </div>
+                            <img class="fc-mock" src="images/folio/mock/bouquet.png" alt="Bouquet app mockup"
+                                loading="lazy" style="--x:1126;--y:188;--w:748">
+                        </div>
+                    </div>
+                </div>
+                <div class="folio-entry" data-title="BOOBLE – Digital Services Mobile Application"
+                    data-desc="An Android-based mobile application providing digital services with a modern user interface. Designed for smooth navigation, high performance, and seamless REST API integration for real-time data processing."
+                    data-tech="Flutter · REST API · PostgreSQL · Backend Integration" data-category="mobile"
+                    data-img="images/folio/BOOBLE.png">
+                    <div class="entry-thumb fc" style="--fc-hl:#2595E3;--fc-accent:#066CC0">
+                        <div class="fc-stage">
+                            <svg class="fc-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="1098" y1="0" x2="926" y2="518" />
+                                <line class="fc-l2" x1="1920" y1="668" x2="1784" y2="1080" />
+                            </svg>
+                            <div class="fc-brand" style="--x:32.5;--y:20.5;--w:144"><img
+                                    src="images/folio/logo/booble.png" alt="Booble logo"></div>
+                            <div class="fc-tools"><img class="fc-tool fc-tool--flutter"
+                                    src="images/icons/tech/flutter.svg" alt="Flutter" title="Flutter"></div>
+                            <div class="fc-head">
+                                <h3 class="fc-title">Laundry<br><span>Booble</span></h3>
+                                <div class="fc-rule"></div>
+                            </div>
+                            <div class="fc-banner">
+                                <p>The app is an on-demand service where users order laundry through the app, get picked
+                                    up, washed and delivered to the address by an attendant.</p>
+                            </div>
+                            <img class="fc-mock" src="images/folio/mock/booble.png" alt="Booble app mockup"
+                                loading="lazy" style="--x:1126;--y:188;--w:748">
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </section>
+
+        <div id="folioModal" class="modal">
+            <div class="modal-content text-only">
+                <span class="close">&times;</span>
+
+                <div id="modalCard" style="display:none"></div>
+                <a id="modalImgLink" href="#" target="_blank" rel="noopener">
+                    <img id="modalImg" src="" alt="">
+                </a>
+
+                <h3 id="modalTitle"></h3>
+
+                <div id="modalTech" class="tech-stack"></div>
+
+                <p id="modalDesc"></p>
+
+                <div id="modalStore">
+                    <a href="https://play.google.com/store/apps/details?id=masukajaid.mobile" target="_blank"
+                        class="store-badge">
+                        <img src="images/icons/icon-playstore.png" alt="Google Play">
+                    </a>
+
+                    <a href="https://apps.apple.com/gb/app/masukaja-id/id6476199206" target="_blank"
+                        class="store-badge">
+                        <img src="images/icons/icon-appstore.png" alt="App Store">
+                    </a>
+                </div>
+
+
+
             </div>
         </div>
-        <div class="folio-entry"
-            data-title="MasukAja – Online Attendance Application"
-            data-desc="A mobile-based attendance application integrated with a backend system for attendance management. Utilizes face detection via the device camera for attendance validation, while the backend manages REST APIs, real-time data synchronization, user authentication, and attendance reporting. The same app also serves schools (MasukAja School / App-TERA), where students and teachers check in with face detection and the backend handles user management, attendance data storage, and real-time attendance monitoring and reporting."
-            data-tech="Flutter · Express.js · PostgreSQL · Firebase · Face Detection · REST API · Backend Integration · Realtime Sync"
-            data-category="mobile"
-            data-playstore="https://play.google.com/store/apps/details?id=masukajaid.mobile&pcampaignid=web_share"
-            data-appstore="https://apps.apple.com/gb/app/masukaja-id/id6476199206"
-            data-img="images/folio/MasukAja.ID.png">
-            <div class="entry-thumb">
-                <img src="images/folio/MasukAja.ID.png" alt="MasukAja.ID App" />
-            </div>
-        </div>
-        <div class="folio-entry"
-            data-title="iSee – Smart CCTV Monitoring System"
-            data-desc="A backend system for centralized monitoring and data processing. Built with RESTful APIs, supporting authentication, centralized data management, and integration with Avigilon CCTV systems as well as frontend and mobile applications."
-            data-tech=".NET Core · Python · REST API · Webhooks · PostgreSQL · Avigilon ACC · Hikvision"
-            data-category="backend"
-            data-img="images/folio/isee.png">
-            <div class="entry-thumb">
-                <img src="images/folio/isee.png" alt="iSee Backend System">
-            </div>
-        </div>
-        <div class="folio-entry"
-            data-title="NAGOPOS – Point of Sale & Inventory Service"
-            data-desc="A mobile-based point of sale (POS) application for small and medium enterprises (SMEs). Supports transaction recording, product management, daily sales reports, and online data synchronization through backend services."
-            data-tech="Flutter · Express.js · REST API · PostgreSQL · Backend Integration"
-            data-category="mobile"
-            data-img="images/folio/NAGOPOS.png">
-            <div class="entry-thumb">
-                <img src="images/folio/NAGOPOS.png" alt="NAGOPOS App">
-            </div>
-        </div>
-        <div class="folio-entry"
-            data-title="BOOBLE – Digital Services Mobile Application"
-            data-desc="An Android-based mobile application providing digital services with a modern user interface. Designed for smooth navigation, high performance, and seamless REST API integration for real-time data processing."
-            data-tech="Flutter · REST API · PostgreSQL · Backend Integration"
-            data-category="mobile"
-            data-img="images/folio/BOOBLE.png">
-            <div class="entry-thumb">
-                <img src="images/folio/BOOBLE.png" alt="BOOBLE App">
-            </div>
-        </div>
-        <div class="folio-entry"
-            data-title="Lima Rempah – Online Cathering"
-            data-desc="A mobile application for ordering food and beverages. Key features include menu catalog browsing, shopping cart, real-time order processing, order status notifications, user account management, and REST API integration for real-time data handling."
-            data-tech="Flutter · Express.js · REST API · PostgreSQL · Backend Integration"
-            data-category="mobile"
-            data-img="images/folio/LimaRempah.png">
-            <div class="entry-thumb">
-                <img src="images/folio/LimaRempah.png" alt="Lima Rempah App">
-            </div>
-        </div>
-        <div class="folio-entry"
-            data-title="WorkCheck – Field Staff Attendance &amp; Store Visit"
-            data-desc="A mobile application for field staff to clock in and out, submit sick and leave requests, and record store visits. Staff can view store details, search products, and check product availability with barcode support, while attendance history is tracked per user."
-            data-tech="Flutter · TypeScript · PostgreSQL · REST API · Backend Integration"
-            data-category="mobile backend"
-            data-img="images/folio/workcheck.png">
-            <div class="entry-thumb">
-                <img src="images/folio/workcheck.png" alt="WorkCheck App">
-            </div>
-        </div>
-        <div class="folio-entry"
-            data-title="On-Demand Laundry Application"
-            data-desc="A mobile application for finding nearby laundries and ordering services such as wash, dry clean, iron, and shoe cleaning. Users can browse popular laundries, add items to a bucket with per-item pricing, schedule a pickup, and view their order history."
-            data-tech="Flutter · Express.js · PostgreSQL · REST API · Backend Integration"
-            data-category="mobile"
-            data-img="images/folio/laundry.png">
-            <div class="entry-thumb">
-                <img src="images/folio/laundry.png" alt="Laundry App">
-            </div>
-        </div>
-        <div class="folio-entry"
-            data-title="Online Bouquet Shop Application"
-            data-desc="A mobile application for ordering flower bouquets online. Users can browse bouquets by category such as graduation, wedding, and decoration, view product details, choose size and type, manage their cart, and check out with delivery and discount vouchers."
-            data-tech="Flutter"
-            data-category="mobile"
-            data-img="images/folio/bouqet.png">
-            <div class="entry-thumb">
-                <img src="images/folio/bouqet.png" alt="Bouquet Shop App">
-            </div>
-        </div>
-
-
-    </div>
-
-    </section>
-
-    <div id="folioModal" class="modal">
-    <div class="modal-content text-only">
-        <span class="close">&times;</span>
-
-        <a id="modalImgLink" href="#" target="_blank" rel="noopener">
-            <img id="modalImg" src="" alt="">
-        </a>
-
-        <h3 id="modalTitle"></h3>
-
-        <div id="modalTech" class="tech-stack"></div>
-
-        <p id="modalDesc"></p>
-
-        <div id="modalStore">
-            <a href="https://play.google.com/store/apps/details?id=masukajaid.mobile"
-            target="_blank"
-            class="store-badge">
-                <img src="images/icons/icon-playstore.png" alt="Google Play">
-            </a>
-
-            <a href="https://apps.apple.com/gb/app/masukaja-id/id6476199206"
-            target="_blank"
-            class="store-badge">
-                <img src="images/icons/icon-appstore.png" alt="App Store">
-            </a>
-        </div>
-        
-        
-
-    </div>
-    </div>
 
 
 
@@ -521,12 +781,13 @@
         <div class="row s-footer__buttons">
 
             <div class="column xl-6 tab-12">
-                <a href="mailto:abdulharisasari@gmail.com" class="btn btn--primary btn--large u-fullwidth">Message Me</a>
+                <a href="mailto:abdulharisasari@gmail.com" class="btn btn--primary btn--large u-fullwidth">Message
+                    Me</a>
             </div>
 
             <div class="column xl-6 tab-12">
-                <a href="https://drive.google.com/file/d/1Y-AllNaQaUoWY9KByQZIHOO5mDIF-PHM/view?usp=sharing" target="_blank"
-                    class="btn btn--stroke btn--large u-fullwidth">Get My CV</a>
+                <a href="https://drive.google.com/file/d/1Y-AllNaQaUoWY9KByQZIHOO5mDIF-PHM/view?usp=sharing"
+                    target="_blank" class="btn btn--stroke btn--large u-fullwidth">Get My CV</a>
             </div>
 
         </div> <!-- end s-footer__buttons -->
@@ -596,11 +857,8 @@
     <script src="js/plugins.js"></script>
     <script src="js/main.js"></script>
     <a href="#top" class="ss-go-top" aria-label="Back to top">
-        <svg xmlns="http://www.w3.org/2000/svg"
-            width="18" height="18"
-            viewBox="0 0 24 24"
-            fill="currentColor">
-            <path d="M12 5l-7 7h4v7h6v-7h4l-7-7z"/>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 5l-7 7h4v7h6v-7h4l-7-7z" />
         </svg>
     </a>
 

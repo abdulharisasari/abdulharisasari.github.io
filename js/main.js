@@ -380,10 +380,20 @@
 
             entry.classList.add("selected");
 
-            /* IMAGE */
+            /* IMAGE: cards built in code are cloned; old image entries fall back to data-img */
             const modalImg = document.getElementById("modalImg");
             const modalImgLink = document.getElementById("modalImgLink");
-            if (modalImg && modalImgLink) {
+            const modalCard = document.getElementById("modalCard");
+            const card = entry.querySelector(".fc");
+            if (card && modalCard) {
+                modalCard.innerHTML = "";
+                const clone = card.cloneNode(true);
+                clone.querySelectorAll("img[loading]").forEach(img => img.removeAttribute("loading"));
+                modalCard.appendChild(clone);
+                modalCard.style.display = "block";
+                if (modalImgLink) modalImgLink.style.display = "none";
+            } else if (modalImg && modalImgLink) {
+                if (modalCard) modalCard.style.display = "none";
                 const img = entry.dataset.img || "";
                 modalImg.src = img;
                 modalImg.alt = entry.dataset.title || "";
