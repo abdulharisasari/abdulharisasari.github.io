@@ -18,10 +18,15 @@
 
         html.classList.add('ss-preload');
         
+        const started = performance.now();
+        const minShow = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800;
+
         window.addEventListener('load', function() {
-            html.classList.remove('ss-preload');
-            html.classList.add('ss-loaded');
-            
+            setTimeout(function() {
+                html.classList.remove('ss-preload');
+                html.classList.add('ss-loaded');
+            }, Math.max(0, minShow - (performance.now() - started)));
+
             preloader.addEventListener('transitionend', function afterTransition(e) {
                 if (e.target.matches('#preloader'))  {
                     siteBody.classList.add('ss-show');
@@ -257,8 +262,7 @@
     const ssRotatingRole = function () {
 
     const roles = [
-        "Mobile Developer",
-        "Backend Developer"
+        "Fullstack Developer"
     ];
 
     const roleEl = document.querySelector('.js-rotating-role');
@@ -347,7 +351,8 @@
                 const filter = tab.getAttribute('data-filter');
 
                 entries.forEach(entry => {
-                    if (filter === 'all' || entry.getAttribute('data-category') === filter) {
+                    const categories = (entry.getAttribute('data-category') || '').split(/\s+/);
+                    if (filter === 'all' || categories.includes(filter)) {
                         entry.style.display = 'block';
                     } else {
                         entry.style.display = 'none';
@@ -374,6 +379,17 @@
                 .forEach(el => el.classList.remove("selected"));
 
             entry.classList.add("selected");
+
+            /* IMAGE */
+            const modalImg = document.getElementById("modalImg");
+            const modalImgLink = document.getElementById("modalImgLink");
+            if (modalImg && modalImgLink) {
+                const img = entry.dataset.img || "";
+                modalImg.src = img;
+                modalImg.alt = entry.dataset.title || "";
+                modalImgLink.href = img || "#";
+                modalImgLink.style.display = img ? "block" : "none";
+            }
 
             modalTitle.textContent = entry.dataset.title || "";
             modalDesc.textContent = entry.dataset.desc || "";
@@ -405,6 +421,13 @@
                     </a>`;
             }
 
+            if (entry.dataset.storeNote) {
+                const note = document.createElement("span");
+                note.className = "store-note";
+                note.textContent = entry.dataset.storeNote;
+                modalStore.appendChild(note);
+            }
+
             modal.style.display = "flex";
             modal.querySelector(".modal-content").scrollTop = 0;
         });
@@ -414,6 +437,41 @@
     window.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
 };
 
+
+
+   /* theme toggle (light / dark)
+    * ------------------------------------------------------ */
+    const ssThemeToggle = function() {
+
+        const btn = document.querySelector('.theme-toggle');
+        if (!btn) return;
+
+        const label = function(theme) {
+            btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        };
+        label(html.getAttribute('data-theme'));
+
+        btn.addEventListener('click', function() {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.classList.add('theme-anim');
+            html.setAttribute('data-theme', next);
+            label(next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            setTimeout(function() { html.classList.remove('theme-anim'); }, 450);
+        });
+
+        // follow the OS setting until the visitor picks a theme
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onChange = function(e) {
+            let saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (err) {}
+            if (saved) return;
+            html.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+            label(html.getAttribute('data-theme'));
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+
+    }; // end ssThemeToggle
 
    /* Initialize
     * ------------------------------------------------------ */
@@ -431,6 +489,7 @@
         ssFilterTabs();
         ssPortfolioModal();
         ssRotatingRole();
+        ssThemeToggle();
     })();
 
 })(document.documentElement);

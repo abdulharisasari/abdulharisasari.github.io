@@ -12,10 +12,23 @@
     <script>
         document.documentElement.classList.remove('no-js');
         document.documentElement.classList.add('js');
+        // apply saved / system theme before first paint (no flash)
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (t !== 'dark' && t !== 'light') {
+                t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', t);
+        })();
     </script>
 
     <!-- CSS
     ================================================== -->
+    <!-- Anton for the preloader word (only the letters H a r i s are downloaded) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&text=Haris&display=swap">
     <link rel="stylesheet" href="css/vendor.css">
     <link rel="stylesheet" href="css/styles.css">
 
@@ -35,10 +48,8 @@
     <!-- preloader
     ================================================== -->
     <div id="preloader">
-        <div id="loader" class="dots-fade">
-            <div></div>
-            <div></div>
-            <div></div>
+        <div id="loader" class="fill-loader" role="status" aria-label="Loading">
+            <span class="fl-word" data-text="Haris">Haris</span>
         </div>
     </div>
 
@@ -72,6 +83,11 @@
                     </ul> <!-- s-header__menu-links -->
                 </nav> <!-- end s-header__nav -->
 
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+                    <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.4M12 19.8v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg>
+                    <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+                </button>
+
             </div> <!-- end s-header__inner -->
         </header> <!-- end s-header -->
 
@@ -89,7 +105,7 @@
                         <div class="s-intro__content-pretitle text-pretitle">Hello</div>
                         <h5 class="s-intro__content-title">
                             I'm Abdul Haris As'ari <br>
-                            a <span class="js-rotating-role">Mobile Developer</span> <br>
+                            a <span class="js-rotating-role">Fullstack Developer</span> <br>
                             based in DKI Jakarta.
                         </h5>
                        
@@ -193,12 +209,9 @@
                     </div> <!-- end section-header -->
 
                     <p class="attention-getter">
-                        Mobile & Backend Developer with extensive experience in designing, developing, and deploying end-to-end Flutter applications, coupled 
-                        with strong expertise in hardware integration and backend system maintenance. Proven track record in creating responsive POS 
-                        systems, attendance applications with face recognition and real- time location tracking, as well as seamless integration with CCTV 
-                        systems and receipt printers. Skilled in leveraging Flutter and Provider for efficient state management, and experienced with backend 
-                        technologies including .NET and Python Flask for robust API development and system optimization. Adept at collaborating with cross
-                        functional teams, solving complex technical challenges, and delivering high-quality solutions that meet business and user requirements.
+                        Fullstack Developer with 2+ years of experience building mobile apps and backend systems with Flutter, Laravel, .NET, and Python.
+                        Delivered a property CRM &amp; sales platform, a POS app, face detection &amp; GPS attendance systems, and CCTV monitoring integrations (Avigilon, Hikvision).
+                        Skilled in REST APIs, third-party integrations (HubSpot, WhatsApp, Firebase, Google APIs, OCR), payment and approval workflows, and role-based access.
                     </p>
                     <div class="grid-list-items s-about__blocks">
 
@@ -206,8 +219,21 @@
                             <h4 class="s-about__block-title">Experience</h4>
                             <ul class="s-about__list">
                                 <li>
-                                    PT Starlink Teknologi Integrasi
-                                    <span>Mobile Developer Jun 2024 - present</span>
+                                    PT. Subur Progress
+                                    <span>Fullstack Developer Mar 2026 - Present</span>
+                                    <ul>
+                                        <li>Developed Paradise Connect, a property CRM &amp; sales platform (Laravel web dashboard + REST API, Flutter mobile app) used by the sales team to manage leads, contacts, appointments, visits, and deals from prospect to closing.</li>
+                                        <li>Built the Flutter mobile app for Sales Executives with contact &amp; deal management, digital saleskit, site plans, unit availability, push notifications (FCM), and GPS-based attendance.</li>
+                                        <li>Built an end-to-end online unit reservation (Reserve Order) flow with Virtual Account payments, cashier approval, and Sales Admin verification, including milestone tracking and real-time notifications.</li>
+                                        <li>Integrated the platform with HubSpot (contact &amp; deal sync), WhatsApp inbox and reporting, Google Sheets/Drive, MinIO object storage, existing company systems, and KTP OCR for faster customer data entry.</li>
+                                        <li>Implemented a sales hierarchy (General Manager &rarr; Manager &rarr; Supervisor &rarr; Sales Executive) with role-based access, automated round-robin lead distribution, and sales monitoring &amp; reporting dashboards.</li>
+                                        <li>Developed a Marketing Feed module for scheduled content publishing to the mobile app, and handled background jobs, scheduled notifications, troubleshooting, and translating business requirements into features.</li>
+                                    </ul>
+                                </li>
+
+                                <li>
+                                    PT. Starlink Teknologi Integrasi
+                                    <span>Mobile Developer Jun 2024 - Mar 2026</span>
                                     <ul>
                                         <li>Implemented new features based on user feedback and evolving business requirements.</li>
                                         <li>Developed a responsive Point of Sale (POS) application optimized for mobile and tablet devices.</li>
@@ -215,30 +241,14 @@
                                         <li>Integrated RESTful APIs and efficiently managed backend services.</li>
                                         <li>Designed responsive and adaptive UI layouts to ensure multi-device compatibility.</li>
                                         <li>Implemented efficient state management using Flutter and Provider.</li>
-                                                                            
                                         <li>Developed an online attendance system with automatic face detection for attendance validation.</li>
                                         <li>Implemented live location tracking to verify and validate attendance data.</li>
                                         <li>Connected mobile applications with backend APIs for real-time data exchange.</li>
-                                                                            
                                         <li>Resolved counting and data synchronization issues in the CCTV monitoring system.</li>
                                         <li>Integrated Avigilon and Hikvision CCTV systems using .NET-based services.</li>
                                         <li>Converted and delivered CCTV video streaming to iOS platforms using Python Flask.</li>
-                                                                            
                                         <li>Implemented authentication, error handling, and API performance optimization.</li>
                                         <li>Collaborated with cross-functional teams to ensure alignment between frontend, backend, and business requirements.</li>
-                                                                            
-                                    </ul>
-                                </li>
-
-                                <li>
-                                    SuperProf
-                                    <span>Python Tutor Jan 2021 - Jan 2022</span>
-                                    <ul>
-                                       <li>Taught fundamental programming concepts, including variables, data types, and control structures.</li>
-                                       <li>Explained programming logic and problem-solving techniques to help students develop computational thinking.</li>
-                                       <li>Guided students in applying mathematical formulas and algorithms in Python programs for real-world problem solving.</li>
-                                       <li>Assisted students in debugging, code optimization, and understanding best practices in coding.</li>
-                                       <li>Designed simple projects and exercises to reinforce learning and build practical programming skills.</li>
                                     </ul>
                                 </li>
                             </ul>
@@ -317,29 +327,32 @@
             <button class="tab-btn active" data-filter="all">All</button>
             <button class="tab-btn" data-filter="mobile">Mobile Development</button>
             <button class="tab-btn" data-filter="backend">Backend Development</button>
+            <button class="tab-btn" data-filter="web">Web Development</button>
         </div>
 
         <div class="folio-container">
-        <div class="folio-entry" 
+        <div class="folio-entry"
+            data-title="Paradise Connect – Property Sales CRM"
+            data-desc="A property sales CRM with a Flutter app for mobile and tablet, a Laravel REST API, and a web admin dashboard. Sales teams track leads from first contact through appointment, visit, reservation, SP, and akad on a per-unit timeline, manage contacts with KTP OCR and attachments, browse the digital saleskit, site plans, and unit availability, and reach prospects via call or WhatsApp. Customers can reserve units online and pay via Virtual Account, with cashier approval and Sales Admin verification. Includes GPS-based attendance, push notifications, a scheduled marketing feed, round-robin lead distribution, HubSpot sync, and hierarchical reports from General Manager to Sales Executive."
+            data-tech="Flutter · Laravel · MySQL · REST API · Firebase (FCM) · HubSpot · WhatsApp · Virtual Account · OCR · MinIO · Google Sheets/Drive"
+            data-category="mobile backend web"
+            data-playstore="https://play.google.com/store/apps/details?id=id.co.progressgroup.connect"
+            data-store-note="Closed Testing"
+            data-img="images/folio/ParadiseConnect.png">
+            <div class="entry-thumb">
+                <img src="images/folio/ParadiseConnect.png" alt="Paradise Connect App" />
+            </div>
+        </div>
+        <div class="folio-entry"
             data-title="MasukAja – Online Attendance Application"
-            data-desc="A mobile-based attendance application integrated with a backend system for attendance management. Utilizes face detection via the device camera for attendance validation, while the backend manages REST APIs, real-time data synchronization, user authentication, and attendance reporting."
-            data-tech="Flutter · Firebase · Face Detection · REST API · Backend Integration · Realtime Sync"
+            data-desc="A mobile-based attendance application integrated with a backend system for attendance management. Utilizes face detection via the device camera for attendance validation, while the backend manages REST APIs, real-time data synchronization, user authentication, and attendance reporting. The same app also serves schools (MasukAja School / App-TERA), where students and teachers check in with face detection and the backend handles user management, attendance data storage, and real-time attendance monitoring and reporting."
+            data-tech="Flutter · Express.js · PostgreSQL · Firebase · Face Detection · REST API · Backend Integration · Realtime Sync"
             data-category="mobile"
             data-playstore="https://play.google.com/store/apps/details?id=masukajaid.mobile&pcampaignid=web_share"
             data-appstore="https://apps.apple.com/gb/app/masukaja-id/id6476199206"
             data-img="images/folio/MasukAja.ID.png">
             <div class="entry-thumb">
                 <img src="images/folio/MasukAja.ID.png" alt="MasukAja.ID App" />
-            </div>
-        </div>
-        <div class="folio-entry" 
-            data-title="MasukAja School – Online Attendance App-TERRA"
-            data-desc="An online attendance system for schools with integrated mobile and backend architecture. The mobile application uses face detection for student and teacher attendance validation, while the backend handles authentication, attendance data storage, user management, and real-time attendance monitoring and reporting."
-            data-tech="Flutter · Firebase · Face Detection · REST API · Backend Integration · Realtime Sync"
-            data-category="mobile"
-            data-img="images/folio/MasukAja.ID-School.png">
-            <div class="entry-thumb">
-                <img src="images/folio/MasukAja.ID-School.png" alt="MasukAja.ID School App" />
             </div>
         </div>
         <div class="folio-entry"
@@ -355,7 +368,7 @@
         <div class="folio-entry"
             data-title="NAGOPOS – Point of Sale & Inventory Service"
             data-desc="A mobile-based point of sale (POS) application for small and medium enterprises (SMEs). Supports transaction recording, product management, daily sales reports, and online data synchronization through backend services."
-            data-tech="Flutter · REST API · PostgreSQL · Backend Integration"
+            data-tech="Flutter · Express.js · REST API · PostgreSQL · Backend Integration"
             data-category="mobile"
             data-img="images/folio/NAGOPOS.png">
             <div class="entry-thumb">
@@ -375,11 +388,41 @@
         <div class="folio-entry"
             data-title="Lima Rempah – Online Cathering"
             data-desc="A mobile application for ordering food and beverages. Key features include menu catalog browsing, shopping cart, real-time order processing, order status notifications, user account management, and REST API integration for real-time data handling."
-            data-tech="Flutter · REST API · PostgreSQL · Backend Integration"
+            data-tech="Flutter · Express.js · REST API · PostgreSQL · Backend Integration"
             data-category="mobile"
             data-img="images/folio/LimaRempah.png">
             <div class="entry-thumb">
                 <img src="images/folio/LimaRempah.png" alt="Lima Rempah App">
+            </div>
+        </div>
+        <div class="folio-entry"
+            data-title="WorkCheck – Field Staff Attendance &amp; Store Visit"
+            data-desc="A mobile application for field staff to clock in and out, submit sick and leave requests, and record store visits. Staff can view store details, search products, and check product availability with barcode support, while attendance history is tracked per user."
+            data-tech="Flutter · TypeScript · PostgreSQL · REST API · Backend Integration"
+            data-category="mobile backend"
+            data-img="images/folio/workcheck.png">
+            <div class="entry-thumb">
+                <img src="images/folio/workcheck.png" alt="WorkCheck App">
+            </div>
+        </div>
+        <div class="folio-entry"
+            data-title="On-Demand Laundry Application"
+            data-desc="A mobile application for finding nearby laundries and ordering services such as wash, dry clean, iron, and shoe cleaning. Users can browse popular laundries, add items to a bucket with per-item pricing, schedule a pickup, and view their order history."
+            data-tech="Flutter · Express.js · PostgreSQL · REST API · Backend Integration"
+            data-category="mobile"
+            data-img="images/folio/laundry.png">
+            <div class="entry-thumb">
+                <img src="images/folio/laundry.png" alt="Laundry App">
+            </div>
+        </div>
+        <div class="folio-entry"
+            data-title="Online Bouquet Shop Application"
+            data-desc="A mobile application for ordering flower bouquets online. Users can browse bouquets by category such as graduation, wedding, and decoration, view product details, choose size and type, manage their cart, and check out with delivery and discount vouchers."
+            data-tech="Flutter"
+            data-category="mobile"
+            data-img="images/folio/bouqet.png">
+            <div class="entry-thumb">
+                <img src="images/folio/bouqet.png" alt="Bouquet Shop App">
             </div>
         </div>
 
@@ -391,6 +434,10 @@
     <div id="folioModal" class="modal">
     <div class="modal-content text-only">
         <span class="close">&times;</span>
+
+        <a id="modalImgLink" href="#" target="_blank" rel="noopener">
+            <img id="modalImg" src="" alt="">
+        </a>
 
         <h3 id="modalTitle"></h3>
 
